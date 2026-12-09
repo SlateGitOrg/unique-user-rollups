@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "unique-user-rollups"
+version = "0.1.0"
+description = "Mergeable HyperLogLog and KLL sketches stored in daily warehouse rollups, so DAU, MAU and p95 session length roll up across any days and countries."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "unique-user-rollups contributors" }]
+dependencies = [
+    "numpy>=2.0",
+    "duckdb>=1.1",
+    "polars>=1.0",
+    "typer>=0.12",
+    "rich>=13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+unique-user-rollups = "unique_user_rollups.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/unique_user_rollups"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".tmp", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Option", "typer.Argument"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
